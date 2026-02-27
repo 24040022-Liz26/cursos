@@ -14,14 +14,17 @@ const mysql = require('mysql2/promise'); // Usamos mysql2 con soporte para Prome
 //     Si dos usuarios hacen login al mismo tiempo, cada
 //     uno usa su propia conexión sin bloquearse entre sí.
 // -------------------------------------------------
+// En producción (nube), tus valores vendrán en process.env.
+// En local, se usarán los de XAMPP ('localhost', 'root', etc.)
 const pool = mysql.createPool({
-  host:               'localhost', // Servidor donde está MySQL
-  user:               'root',      // Tu usuario de MySQL
-  password:           '',          // Tu contraseña de MySQL
-  database:           'admin_cursos',     // Nombre de tu base de datos
-  waitForConnections: true,        // Espera si todas las conexiones están ocupadas
-  connectionLimit:    10,          // Máximo de conexiones simultáneas
-  queueLimit:         0            // Sin límite de solicitudes en espera (0 = ilimitado)
+  host: process.env.DB_HOST || 'localhost',
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'admin_cursos',
+  port: process.env.DB_PORT || 3306,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0
 });
 
 // -------------------------------------------------
