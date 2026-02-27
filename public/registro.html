@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Usuario — Academia Pro</title>
+    <meta name="description" content="Crea tu cuenta en Academia Pro para acceder a la plataforma de cursos.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <div class="brand">
+                <span class="brand-icon">🎓</span>
+                <span class="brand-name">Academia <strong>Pro</strong></span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <a href="/" class="btn btn-outline">Ver catálogo</a>
+                <a href="/login.html" class="btn btn-primary">Iniciar sesión</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-index">
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <div class="hero-badge">Registro</div>
+                <h1 class="hero-title">Crear nueva cuenta</h1>
+                <p class="hero-subtitle">Únete a Academia Pro y accede al catálogo completo de cursos.</p>
+            </div>
+        </section>
+
+        <section class="section-cursos admin-shell">
+            <section class="admin-card" style="max-width: 520px; margin: 0 auto;">
+                <div class="admin-card-header">
+                    <div>
+                        <p class="admin-kicker">Registro</p>
+                        <h2 class="admin-card-title">Nuevo Usuario</h2>
+                    </div>
+                </div>
+
+                <form id="registro-form" class="stack-form">
+                    <h3 class="form-title">Llena tus datos</h3>
+
+                    <div class="form-group">
+                        <label class="form-label" for="nombre">Nombre completo</label>
+                        <input class="form-input" id="nombre" name="nombre" type="text" placeholder="Tu nombre"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="correo">Correo electrónico</label>
+                        <input class="form-input" id="correo" name="correo" type="email"
+                            placeholder="correo@ejemplo.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="contrasena">Contraseña</label>
+                        <input class="form-input" id="contrasena" name="contrasena" type="password"
+                            placeholder="Mínimo 4 caracteres" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="btn-registrar">Crear cuenta</button>
+                </form>
+
+                <p id="registro-estado" class="status-text" style="margin-top:12px;"></p>
+
+                <p style="margin-top:16px; color:var(--color-text-2); font-size:.88rem; text-align:center;">
+                    ¿Ya tienes cuenta? <a href="/login.html" style="color:var(--color-accent);">Inicia sesión</a>
+                </p>
+            </section>
+        </section>
+    </main>
+
+    <script src="registro.js"></script>
+</body>
+
+</html>

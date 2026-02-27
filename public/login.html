@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Administrador — Academia Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="brand-icon">🎓</span>
+        <span class="brand-name">Academia <strong>Pro</strong></span>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a href="/" class="btn btn-outline">Ver catálogo</a>
+        <a href="/registro.html" class="btn btn-primary">Nuevo Usuario</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-index">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badge">Panel administrativo</div>
+        <h1 class="hero-title">Inicio de sesión</h1>
+        <p class="hero-subtitle">Inicia sesión con tu correo y contraseña para acceder a la plataforma.</p>
+      </div>
+    </section>
+
+    <section class="section-cursos admin-shell">
+      <section id="admin-panel" class="admin-card" style="max-width: 520px; margin: 0 auto;">
+        <div class="admin-card-header">
+          <div>
+            <p class="admin-kicker">Acceso</p>
+            <h2 class="admin-card-title">Iniciar sesión</h2>
+          </div>
+        </div>
+
+        <form id="login-form" class="stack-form">
+          <div class="form-group">
+            <label class="form-label" for="correo">Correo electrónico</label>
+            <input class="form-input" id="correo" name="correo" type="email" placeholder="admin@cursos.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contrasena">Contraseña</label>
+            <!-- Se oculta a Chrome que es un input de contraseña usando type="text" y -webkit-text-security: disc para evitar molestas alertas de contraseñas vulnerables con '12345' -->
+            <input class="form-input" id="contrasena" name="contrasena" type="text" style="-webkit-text-security: disc;"
+              autocomplete="off" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Entrar al
+            Dashboard</button>
+        </form>
+
+        <p id="login-estado" class="status-text" style="margin-top: 16px; text-align: center;"></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+
+</html>

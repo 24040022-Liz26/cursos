@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Administrador — Academia Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Proteger ruta de dashboard en frontend:
+        const auth = JSON.parse(sessionStorage.getItem('adminAuth') || 'null');
+        if (!auth || !auth.esAdmin) {
+            window.location.href = '/login';
+        }
+    </script>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <div class="brand">
+                <span class="brand-icon">🎓</span>
+                <span class="brand-name">Academia <strong>Pro</strong><span
+                        style="color:var(--color-text-3); margin-left:8px; font-weight:400;">Dashboard</span></span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <span id="nav-user-name" style="color: var(--color-accent-2); font-size: 0.9rem;"></span>
+                <button id="logout-btn" type="button" class="btn btn-danger-outline">Cerrar sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-index" style="padding-top: 100px;">
+        <section class="section-cursos" style="padding-top: 0;">
+            <div class="section-header" style="text-align: left; margin-bottom: 30px;">
+                <h2 class="section-title gradient-text" id="dashboard-title">Panel de control</h2>
+                <p class="section-subtitle">Gestiona y publica nuevos cursos en la plataforma.</p>
+            </div>
+
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr; gap: 24px;">
+                <!-- Formulario para subir cursos -->
+                <section id="admin-panel" class="admin-card">
+                    <div class="admin-card-header">
+                        <div>
+                            <p class="admin-kicker">Nuevo Curso</p>
+                            <h2 class="admin-card-title">Registrar curso en el catálogo</h2>
+                        </div>
+                        <p id="curso-estado" class="status-text"></p>
+                    </div>
+
+                    <form id="curso-form" class="stack-form">
+                        <h3 class="form-title">Detalles del curso</h3>
+                        <div class="form-row form-row-3">
+                            <div class="form-group">
+                                <label class="form-label" for="nombre_curso">Nombre del curso</label>
+                                <input class="form-input" id="nombre_curso" name="nombre_curso" type="text"
+                                    placeholder="Ej: React JS de 0 a Experto" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="nombre_instructor">Instructor</label>
+                                <input class="form-input" id="nombre_instructor" name="nombre_instructor" type="text"
+                                    placeholder="Ej: Juan Pérez" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="costo">Costo ($ MXN)</label>
+                                <input class="form-input" id="costo" name="costo" type="number" min="0" step="0.01"
+                                    placeholder="0.00" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="fecha_imparticion">Fecha de inicio del curso</label>
+                            <input class="form-input" id="fecha_imparticion" name="fecha_imparticion" type="date"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="descripcion">Descripción</label>
+                            <textarea class="form-input" id="descripcion" name="descripcion" rows="4"
+                                placeholder="Describe brevemente de qué trata el curso..." required></textarea>
+                        </div>
+                        <div style="display:flex; justify-content: flex-end;">
+                            <button type="submit" class="btn btn-primary" id="btn-submit">
+                                <span> Publicar curso en catálogo 🚀</span>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

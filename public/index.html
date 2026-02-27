@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listado de Cursos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="brand-icon">🎓</span>
+        <span class="brand-name">Academia <strong>Pro</strong></span>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a href="/registro.html" id="nav-registro" class="btn btn-outline">Nuevo Usuario</a>
+        <a href="/login.html" id="nav-login" class="btn btn-primary">Iniciar sesión</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-index">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badge">Plataforma de cursos</div>
+        <h1 class="hero-title">Cursos disponibles para aprender hoy</h1>
+        <p class="hero-subtitle">Consulta los cursos publicados por el administrador. Para subir cursos entra al panel
+          de login.</p>
+      </div>
+    </section>
+
+    <section class="section-cursos">
+      <div class="section-header">
+        <h2 class="section-title gradient-text">Catalogo de Cursos</h2>
+        <p id="estado" class="section-subtitle">Cargando cursos...</p>
+      </div>
+      <section id="lista-cursos" class="cursos-grid"></section>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
